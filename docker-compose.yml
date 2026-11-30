@@ -1,0 +1,34 @@
+services:
+  service-b:
+    image: scm-4008-service-b:latest
+    build:
+      context: .
+      dockerfile: ServiceB/Dockerfile
+    container_name: scm-4008-service-b
+    ports:
+      - "5002:5002"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - scm-4008-net
+
+  service-a:
+    image: scm-4008-service-a:latest
+    build:
+      context: .
+      dockerfile: ServiceA/Dockerfile
+    container_name: scm-4008-service-a
+    ports:
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ServiceB__Url=http://service-b:5002
+      - JWT_SECRET_KEY=SCM-4008-Super-Secure-Secret-Key-Must-Be-At-Least-256-Bits-Long-2026!
+    depends_on:
+      - service-b
+    networks:
+      - scm-4008-net
+
+networks:
+  scm-4008-net:
+    driver: bridge

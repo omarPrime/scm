@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scm-4008
+  labels:
+    app.kubernetes.io/name: scm-4008
+    assignment: "4008"
+    student: omar-youssef
