@@ -1,0 +1,22 @@
+assignment_number: 4008
+student_name: Omar Youssef
+student_id: "2124007"
+project: Events
+service_a: Booking
+service_b: Ticket Capacity
+business_rule: "No more than 3 seats per booking"
+business_rule_limit: 3
+
+resources:
+  - id: "4008-R1"
+    name: "Main Hall"
+    total_capacity: 4028
+  - id: "4008-R2"
+    name: "Gallery Hall"
+    total_capacity: 4033
+  - id: "4008-R3"
+    name: "Garden Stage"
+    total_capacity: 4038
+
+kubernetes_namespace: scm-4008
+image_prefix: scm-4008
