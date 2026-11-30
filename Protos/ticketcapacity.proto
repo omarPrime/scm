@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+option csharp_namespace = "SCM4008.Grpc";
+
+package ticketcapacity;
+
+service TicketCapacity {
+  rpc GetAvailability (GetAvailabilityRequest) returns (AvailabilityReply);
+  rpc Reserve (ReserveRequest) returns (OperationReply);
+  rpc Adjust (AdjustRequest) returns (OperationReply);
+  rpc Release (ReleaseRequest) returns (OperationReply);
+  rpc Reset (ResetRequest) returns (OperationReply);
+  rpc ListResources (ListResourcesRequest) returns (ListResourcesReply);
+}
+
+message GetAvailabilityRequest {
+  string resource_id = 1;
+}
+
+message AvailabilityReply {
+  bool success = 1;
+  string message = 2;
+  string resource_id = 3;
+  int32 total_capacity = 4;
+  int32 available_capacity = 5;
+  int32 reserved_capacity = 6;
+}
+
+message ReserveRequest {
+  string booking_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message AdjustRequest {
+  string booking_id = 1;
+  string resource_id = 2;
+  int32 old_seats = 3;
+  int32 new_seats = 4;
+}
+
+message ReleaseRequest {
+  string booking_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message ResetRequest {}
+
+message OperationReply {
+  bool success = 1;
+  string message = 2;
+  int32 remaining_capacity = 3;
+}
+
+message ListResourcesRequest {}
+
+message ResourceInfo {
+  string resource_id = 1;
+  int32 total_capacity = 2;
+  int32 available_capacity = 3;
+}
+
+message ListResourcesReply {
+  repeated ResourceInfo resources = 1;
+}
