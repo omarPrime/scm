@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions name="AvailabilityService"
+    targetNamespace="http://scm4008.events/ticketcapacity"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:tns="http://scm4008.events/ticketcapacity"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <wsdl:types>
+    <xs:schema targetNamespace="http://scm4008.events/ticketcapacity" elementFormDefault="qualified">
+      <xs:element name="GetAvailability">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="resourceId" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="GetAvailabilityResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="GetAvailabilityResult" nillable="true" type="tns:AvailabilityDto" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:complexType name="AvailabilityDto">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AvailableCapacity" type="xs:int" />
+          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ReservedCapacity" type="xs:int" />
+          <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+          <xs:element minOccurs="0" name="TotalCapacity" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:element name="ResourceFault" nillable="true" type="tns:ResourceFault" />
+      <xs:complexType name="ResourceFault">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RequestedResourceId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+  </wsdl:types>
+
+  <wsdl:message name="AvailabilityService_GetAvailability_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailability" />
+  </wsdl:message>
+  <wsdl:message name="AvailabilityService_GetAvailability_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailabilityResponse" />
+  </wsdl:message>
+  <wsdl:message name="AvailabilityService_GetAvailability_ResourceFaultFault_FaultMessage">
+    <wsdl:part name="detail" element="tns:ResourceFault" />
+  </wsdl:message>
+
+  <wsdl:portType name="AvailabilityService">
+    <wsdl:operation name="GetAvailability">
+      <wsdl:input message="tns:AvailabilityService_GetAvailability_InputMessage" />
+      <wsdl:output message="tns:AvailabilityService_GetAvailability_OutputMessage" />
+      <wsdl:fault name="ResourceFaultFault" message="tns:AvailabilityService_GetAvailability_ResourceFaultFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="BasicHttpBinding_AvailabilityService" type="tns:AvailabilityService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAvailability">
+      <soap:operation soapAction="http://scm4008.events/ticketcapacity/AvailabilityService/GetAvailability" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResourceFaultFault">
+        <soap:fault name="ResourceFaultFault" use="literal" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="AvailabilityService">
+    <wsdl:port name="BasicHttpBinding_AvailabilityService" binding="tns:BasicHttpBinding_AvailabilityService">
+      <soap:address location="http://localhost:5001/AvailabilityService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

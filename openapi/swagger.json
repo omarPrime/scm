@@ -1,0 +1,231 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "SCM-4008 Events: Booking & Ticket Capacity Service API",
+    "description": "Distributed microservice application for Events management. Student: Omar Youssef (ID: 2124007, N=4008). Business Rule: Reserve no more than 3 seats per booking.",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5001"
+    }
+  ],
+  "paths": {
+    "/api/Bookings": {
+      "get": {
+        "tags": ["Bookings"],
+        "summary": "List all bookings",
+        "security": [{ "Bearer": [] }],
+        "responses": {
+          "200": {
+            "description": "List of all bookings",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                    "resourceId": "4008-R1",
+                    "teamName": "Alpha Squad",
+                    "eventName": "Tech Summit 2026",
+                    "seats": 2,
+                    "status": 0,
+                    "createdAt": "2026-11-30T20:00:00Z",
+                    "updatedAt": "2026-11-30T20:00:00Z"
+                  }
+                ]
+              }
+            }
+          },
+          "401": { "description": "Unauthorized - Missing or invalid JWT" }
+        }
+      },
+      "post": {
+        "tags": ["Bookings"],
+        "summary": "Create a new booking and reserve seats",
+        "description": "Enforces business rule: maximum 3 seats per booking.",
+        "security": [{ "Bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "resourceId": "4008-R1",
+                "teamName": "Alpha Squad",
+                "eventName": "Tech Summit 2026",
+                "seats": 3
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Booking successfully created",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "resourceId": "4008-R1",
+                  "teamName": "Alpha Squad",
+                  "eventName": "Tech Summit 2026",
+                  "seats": 3,
+                  "status": 0,
+                  "createdAt": "2026-11-30T20:00:00Z",
+                  "updatedAt": "2026-11-30T20:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Business rule violation (seats > 3) or invalid data",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "Business rule violation: cannot reserve more than 3 seats per booking. Requested: 4."
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized" },
+          "503": { "description": "Service Unavailable - Service B gRPC failure" }
+        }
+      }
+    },
+    "/api/Bookings/{id}": {
+      "get": {
+        "tags": ["Bookings"],
+        "summary": "Get booking by ID",
+        "security": [{ "Bearer": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Booking details" },
+          "404": { "description": "Booking not found" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "put": {
+        "tags": ["Bookings"],
+        "summary": "Update a booking (Admin only)",
+        "security": [{ "Bearer": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "teamName": "Alpha Squad Champions",
+                "eventName": "Tech Summit 2026 Final",
+                "seats": 2
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Booking updated" },
+          "400": { "description": "Business rule violation or invalid update" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden - Non-admin user attempted update" },
+          "404": { "description": "Booking not found" }
+        }
+      },
+      "delete": {
+        "tags": ["Bookings"],
+        "summary": "Cancel booking and release seats (Admin only)",
+        "security": [{ "Bearer": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking cancelled and seats released",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Booking '3fa85f64-5717-4562-b3fc-2c963f66afa6' cancelled successfully. 3 seats released.",
+                  "remainingCapacity": 4028
+                }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden - Non-admin user attempted cancellation" },
+          "404": { "description": "Booking not found" }
+        }
+      }
+    },
+    "/api/Bookings/reset": {
+      "post": {
+        "tags": ["Bookings"],
+        "summary": "Reset all bookings and capacities to initial seed data",
+        "responses": {
+          "200": {
+            "description": "System successfully reset",
+            "content": {
+              "application/json": {
+                "example": { "message": "All bookings and capacity have been reset to initial state." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Bookings/availability/{resourceId}": {
+      "get": {
+        "tags": ["Bookings"],
+        "summary": "Query current availability from Service B via gRPC",
+        "parameters": [
+          { "name": "resourceId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource availability",
+            "content": {
+              "application/json": {
+                "example": {
+                  "resourceId": "4008-R1",
+                  "totalCapacity": 4028,
+                  "availableCapacity": 4025,
+                  "reservedCapacity": 3
+                }
+              }
+            }
+          },
+          "404": { "description": "Resource not found" }
+        }
+      }
+    },
+    "/api/Auth/token": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Generate a JWT token for testing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "student_user",
+                "role": "User",
+                "expiryMinutes": 60
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "JWT Token generated" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "Bearer": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header",
+        "description": "JWT Authorization header using Bearer scheme. Example: \"Bearer {token}\""
+      }
+    }
+  }
+}
