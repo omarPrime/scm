@@ -23,7 +23,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ServiceB__Url=http://service-b:5002
-      - JWT_SECRET_KEY=SCM-4008-Super-Secure-Secret-Key-Must-Be-At-Least-256-Bits-Long-2026!
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-dev-local-jwt-secret-key-at-least-32-chars}
     depends_on:
       - service-b
     networks:
