@@ -1,0 +1,3 @@
+﻿=== gRPC Failure Test (Service B Stopped) ===
+HTTP Status: 503 (ServiceUnavailable)
+Response Body: {"error":"Capacity service unavailable. Transaction aborted.","details":"Status(StatusCode=\"Unavailable\", Detail=\"Error connecting to subchannel.\", DebugException=\"System.Net.Sockets.SocketException: No connection could be made because the target machine actively refused it.\")"}

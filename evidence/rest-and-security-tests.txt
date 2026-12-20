@@ -1,0 +1,21 @@
+﻿S:\merceds\SCM-4008\ConsoleClient\ConsoleClient.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc
+S:\merceds\SCM-4008\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc [S:\merceds\SCM-4008\ConsoleClient\ConsoleClient.csproj]
+S:\merceds\SCM-4008\ConsoleClient\ConsoleClient.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc
+S:\merceds\SCM-4008\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc
+]9;4;3;\]9;4;0;\==================================================================
+ SCM-4008 Events: Booking & Ticket Capacity Client
+ Student: Omar Youssef | ID: 2124007 | Assignment Number: N=4008
+ Business Rule: Reserve no more than 3 seats per booking
+ Resources: 4008-R1 (4028), 4008-R2 (4033), 4008-R3 (4038)
+==================================================================
+
+[INFO] Generated Tokens:
+ - User Token (length 375)
+ - Admin Token (length 387)
+
+Choose an action:
+1. Run Full End-to-End Test Suite (REST, Auth, Rule Boundary, Rollback, SOAP)
+2. Start WebSocket Real-Time Subscriber on 4008-R1
+3. Exit
+
+Enter choice [1-3] (default 1): 

@@ -1,0 +1,16 @@
+﻿============================================================
+ SCM-4008 SOAP 1.1 Test Suite
+ Testing endpoint: http://localhost:5001/AvailabilityService.svc
+============================================================
+
+[TEST 1] Querying valid resource '4008-R1' via SOAP...
+HTTP Status: 200
+Response XML:
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="http://scm4008.events/ticketcapacity"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><AvailableCapacity>4028</AvailableCapacity><Message>OK</Message><ReservedCapacity>0</ReservedCapacity><ResourceId>4008-R1</ResourceId><Success>true</Success><TotalCapacity>4028</TotalCapacity></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+
+[TEST 2] Querying INVALID resource 'INVALID-999' (SOAP Fault expected)...
+HTTP Status: 500
+Response XML (SOAP Fault):
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring xml:lang="en-US">Resource 'INVALID-999' not found.</faultstring><detail><ResourceFault xmlns="http://scm4008.events/ticketcapacity" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Description>Resource 'INVALID-999' not found.</Description><ErrorCode>RESOURCE_NOT_FOUND</ErrorCode><RequestedResourceId>INVALID-999</RequestedResourceId></ResourceFault></detail></s:Fault></s:Body></s:Envelope>
+
+============================================================

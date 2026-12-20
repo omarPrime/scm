@@ -1,0 +1,41 @@
+﻿  Determining projects to restore...
+S:\merceds\SCM-4008\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc [S:\merceds\SCM-4008\Tests\Tests.csproj]
+S:\merceds\SCM-4008\Tests\Tests.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc
+  All projects are up-to-date for restore.
+S:\merceds\SCM-4008\Tests\Tests.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc
+S:\merceds\SCM-4008\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.AspNetCore.Http' 2.1.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-hxrm-9w7p-39cc
+  Shared -> S:\merceds\SCM-4008\Shared\bin\Debug\net9.0\Shared.dll
+  ServiceB -> S:\merceds\SCM-4008\ServiceB\bin\Debug\net9.0\ServiceB.dll
+  ServiceA -> S:\merceds\SCM-4008\ServiceA\bin\Debug\net9.0\ServiceA.dll
+  Tests -> S:\merceds\SCM-4008\Tests\bin\Debug\net9.0\Tests.dll
+Test run for S:\merceds\SCM-4008\Tests\bin\Debug\net9.0\Tests.dll (.NETCoreApp,Version=v9.0)
+VSTest version 17.12.0 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 9.0.7)
+[xUnit.net 00:00:00.11]   Discovering: Tests
+[xUnit.net 00:00:00.16]   Discovered:  Tests
+[xUnit.net 00:00:00.16]   Starting:    Tests
+  Passed Tests.UnitTest1.Test1 [3 ms]
+  Passed Tests.AssignmentTests.TestGrpc_ReserveAdjustRelease_Workflow [30 ms]
+  Passed Tests.AssignmentTests.TestBusinessRule_MaxThreeSeatsBoundary(seats: -1, shouldPass: False) [1 ms]
+  Passed Tests.AssignmentTests.TestBusinessRule_MaxThreeSeatsBoundary(seats: 1, shouldPass: True) [< 1 ms]
+  Passed Tests.AssignmentTests.TestBusinessRule_MaxThreeSeatsBoundary(seats: 4, shouldPass: False) [< 1 ms]
+  Passed Tests.AssignmentTests.TestBusinessRule_MaxThreeSeatsBoundary(seats: 2, shouldPass: True) [< 1 ms]
+  Passed Tests.AssignmentTests.TestBusinessRule_MaxThreeSeatsBoundary(seats: 3, shouldPass: True) [< 1 ms]
+  Passed Tests.AssignmentTests.TestBusinessRule_MaxThreeSeatsBoundary(seats: 10, shouldPass: False) [< 1 ms]
+  Passed Tests.AssignmentTests.TestBusinessRule_MaxThreeSeatsBoundary(seats: 0, shouldPass: False) [< 1 ms]
+[xUnit.net 00:00:00.33]   Finished:    Tests
+  Passed Tests.AssignmentTests.TestBookingStore_CrudOperations [6 ms]
+  Passed Tests.AssignmentTests.TestInitialCapacities_MatchStudentIdFormula [< 1 ms]
+  Passed Tests.AssignmentTests.TestJwtToken_TamperedToken_IsRejected [63 ms]
+  Passed Tests.AssignmentTests.TestJwtToken_AdminToken_HasAdminRole [10 ms]
+  Passed Tests.AssignmentTests.TestInsufficientCapacity_LeavesStateUnchanged [1 ms]
+  Passed Tests.AssignmentTests.TestJwtToken_ValidToken_Succeeds [< 1 ms]
+  Passed Tests.AssignmentTests.TestJwtToken_ExpiredToken_IsRejected [1 ms]
+
+Test Run Successful.
+Total tests: 16
+     Passed: 16
+ Total time: 0.8963 Seconds
