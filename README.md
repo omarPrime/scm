@@ -74,8 +74,8 @@ Calculated per assignment specification:
 
 ### Step 1: Clone and Build Solution
 ```powershell
-git clone https://github.com/omarPrime/SCM-4008.git
-cd SCM-4008
+git clone https://github.com/omarPrime/scm.git
+cd scm
 dotnet restore SCM-4008.sln
 dotnet build SCM-4008.sln
 ```
